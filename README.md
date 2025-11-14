@@ -1,18 +1,45 @@
-## Tetrahedral Neural Network Architecture
+# 🔺🔺 Bi-Tetrahedral Neural Network Engine
 
-Author: Philipp Remy Bartholomäus  
-Date: October 30, 2025
+**Author:** Philipp Remy Bartholomäus
+**Date:** October 30, 2025
 
-A novel neural network architecture with tetrahedral topology proven to generalize arithmetic from [-9; 9] to trillions (float32 precision limited).
+---
+
+## ⚠️ GOOGLE COLAB RESEARCH REPOSITORY ⚠️
+
+**This repository is optimized for Google Colab workflows.**
+
+Files are self-contained and designed for copy-paste into Colab notebooks, not local development.
+See `COLAB_QUICKSTART.md` for quick-start examples.
+
+For the original single-tetrahedron architecture, see: [main repo](https://github.com/QuantumCephalopod/tetrahedral-nn)
+
+---
+
+## Overview
+
+A novel **dual-tetrahedral neural network architecture** that combines two tetrahedra with complementary processing modes:
+
+- **Linear Tetrahedron** (Left/Logical): Deterministic, smooth manifolds
+- **Nonlinear Tetrahedron** (Right/Intuitive): Statistical, discontinuous boundaries
+
+**Key Achievement:** Arithmetic generalization from [-9, 9] to trillions (float32 precision limited) using only 361 training samples.
 
 ## Architecture
 
-**Structure:**
+### Single Tetrahedron Structure
+Each tetrahedron contains:
 - **4 vertices** (core computation nodes)
-- **6 edges** (pairwise linear attention interactions)  
+- **6 edges** (pairwise linear attention interactions)
 - **4 faces** (triangular 3-point attention mechanisms)
 
-The tetrahedral topology provides the geometric structure for the network to self-organize without task-specific assumptions about the data.
+### Bi-Tetrahedral Configuration
+Two tetrahedra work in parallel with inter-face coupling:
+- **Linear Tetrahedron (X):** No ReLU, learns smooth continuous structures
+- **Nonlinear Tetrahedron (Y):** With ReLU, handles discontinuities and boundaries
+- **Inter-Face Coupling (Z):** Face-to-face communication between networks
+
+The tetrahedral topology provides geometric structure for self-organization without task-specific assumptions.
 
 ## Key Results
 
@@ -29,55 +56,106 @@ The tetrahedral topology provides the geometric structure for the network to sel
 - **Finding:** Architecture works bidirectionally
 - **Implications:** Symmetric processing capabilities
 
-## Files
+## Repository Structure
 
-- **`tetrahedral_core.py`** - Core architecture (TriSimplicialAttention + TetrahedralCore)
-- **`arithmetic_adapter.py`** - Data interface for arithmetic tasks  
-- **`tetrahedral_trainer.py`** - Universal training system
-- **`tetrahedral_tests.py`** - Test suite for generalization validation
-- **`train_example.py`** - Complete example: train on [-9, 9], test generalization
+The repository mirrors the tetrahedral topology - **4 vertices as folders**:
+
+```
+tetrahedral-nn/
+│
+├── W_FOUNDATION/          # Vertex 0: Pure geometry
+│   └── W_geometry.py      # Topology primitives (edges, faces, attention)
+│
+├── X_LINEAR/              # Vertex 1: Linear hemisphere
+│   └── X_linear_tetrahedron.py    # Smooth manifolds, deterministic
+│
+├── Y_NONLINEAR/           # Vertex 2: Nonlinear hemisphere
+│   └── Y_nonlinear_tetrahedron.py # Boundaries, perception
+│
+├── Z_COUPLING/            # Vertex 3: Integration & council
+│   ├── Z_interface_coupling.py    # Face-to-face coupling
+│   └── COUNCIL_OF_ADVERSARIES.py  # GAN-based field generation
+│
+├── ADAPTERS/              # Edges: Subdivision planes
+│   ├── ZW_arithmetic_adapter.py
+│   ├── ZX_rotation_adapter.py
+│   ├── ZY_temporal_adapter.py
+│   ├── ZYW_scanning_eye.py
+│   ├── ZYX_biological_vision.py
+│   └── ZYZ_continuous_learning.py
+│
+├── EXPERIMENTS/           # Applications
+│   ├── GENERALIZATION_TEST.py
+│   ├── BASELINE_TEST.py
+│   ├── IMAGE_TRANSFORM.py
+│   ├── CONTINUOUS_LEARNING_SYSTEM.py
+│   └── COUNCIL_TRAINING.py
+│
+├── DEMOS/                 # Quick examples
+│   ├── INFERENCE_SHOWCASE.py
+│   ├── COLAB_INFERENCE_CELL.py
+│   └── COUNCIL_DEMO.py
+│
+├── DOCS/                  # All documentation
+│   ├── EXPLORATIONS.md
+│   ├── EXPLORATIONS_IMAGE_TRANSFORM.md
+│   ├── COUNCIL_README.md
+│   └── COLAB_QUICKSTART.md
+│
+└── assets/                # Visualizations
+    ├── rotations.png
+    └── transform.PNG
+```
+
+**Philosophy:** Structure = Architecture. The file system itself is tetrahedral.
 
 ## Usage
 
-### Basic Training
+### Quick Start (Google Colab)
+
+See **`DOCS/COLAB_QUICKSTART.md`** for ready-to-use Colab examples!
+
+**TL;DR:** Files are self-contained. Just add repo root to path.
+
+### Dual-Tetrahedral Network Example
 
 ```python
 import torch
-import torch.optim as optim
-from torch.utils.data import DataLoader
+import sys
+sys.path.insert(0, '/content/tetrahedral-nn')  # Or your repo path
 
-from tetrahedral_core import TetrahedralCore
-from arithmetic_adapter import ArithmeticAdapter
-from tetrahedral_trainer import TetrahedralTrainer
+from Z_COUPLING.Z_interface_coupling import DualTetrahedralNetwork
+from ADAPTERS.ZW_arithmetic_adapter import ArithmeticAdapter
 
-# Create adapter and datasets
+# Create dual network
+model = DualTetrahedralNetwork(
+    input_dim=2,
+    output_dim=1,
+    latent_dim=64,
+    coupling_strength=0.5,
+    output_mode="weighted"
+)
+
 adapter = ArithmeticAdapter(n_inputs=2)
-train_data = adapter.create_dataset(train_range=(-9, 9), exhaustive=True)
-test_data = adapter.create_test_dataset(test_range=(10, 100), n_samples=1000)
-
-train_loader = DataLoader(train_data, batch_size=256, shuffle=True)
-test_loader = DataLoader(test_data, batch_size=256)
-
-# Create model
-model = TetrahedralCore(input_dim=2, output_dim=1, latent_dim=64)
-optimizer = optim.Adam(model.parameters(), lr=0.001)
-
-# Train
-trainer = TetrahedralTrainer(model, optimizer)
-history = trainer.train(train_loader, test_loader, epochs=200)
+# See EXPERIMENTS/GENERALIZATION_TEST.py for complete examples
 ```
 
-### Run Complete Example
+### Council of Adversaries (GAN) Example
 
-```bash
-python train_example.py
+```python
+from Z_COUPLING.COUNCIL_OF_ADVERSARIES import CouncilOfAdversariesNetwork
+
+# Field-based generation (not single output!)
+model = CouncilOfAdversariesNetwork(
+    input_dim=128*128*3,
+    output_dim=128*128*3,
+    latent_dim=128,
+    num_candidates=4  # Each network generates 4 candidates
+)
+
+# See EXPERIMENTS/COUNCIL_TRAINING.py for full training
+# See DEMOS/COUNCIL_DEMO.py for quick test
 ```
-
-This will:
-1. Train on [-9, 9] exhaustively (361 samples)
-2. Test generalization at 10-100, 100-1000, 1000-10000 ranges
-3. Display results showing float-precision-limited generalization
-4. Establish baseline for future experiments
 
 ## Technical Details
 
@@ -138,7 +216,32 @@ This work specifically contributes:
 
 The tetrahedral structure itself is established in mesh processing; the novel contribution is its use as a **computational primitive** with hybrid attention mechanisms for general-purpose learning.
 
-# Future Work (Roadmap)
+## Roadmap
 
-- [x] Arithmetic generalization proof
-- [ ] 3D geometric learning (in progress)
+### ✅ Completed
+- [x] Arithmetic generalization proof (1000x extrapolation)
+- [x] Dual-tetrahedral architecture (linear + nonlinear coupling)
+- [x] Rotation transformation learning
+- [x] Temporal prediction learning
+- [x] Continuous learning system (video streams)
+- [x] Inter-face coupling mechanism
+- [x] **Council of Adversaries** - GAN-based field generation architecture
+
+### 🚧 In Progress
+- [ ] Training Council architecture on fabric→skin transformation
+- [ ] Comparing MSE vs GAN loss on manifold-based tasks
+- [ ] Fractal subdivision (W→WW/WX/WY/WZ, etc.)
+- [ ] Multi-modal learning (vision + language)
+
+### 📚 Documentation
+- **`DOCS/EXPLORATIONS.md`** - Philosophical foundations
+- **`DOCS/EXPLORATIONS_IMAGE_TRANSFORM.md`** - Image transformation experiments
+- **`DOCS/COUNCIL_README.md`** - Council of Adversaries architecture guide
+
+---
+
+## Related Work
+
+**Original single-tetrahedron architecture:** [github.com/QuantumCephalopod/tetrahedral-nn](https://github.com/QuantumCephalopod/tetrahedral-nn)
+
+**Philosophy & Theory:** See `EXPLORATIONS.md` in this repo
